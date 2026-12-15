@@ -5,7 +5,8 @@ app = FastAPI()
 
 @app.get("/")
 def read_root():
-    return {"Hello": "World"}
+    # return {"Hello": "World"}
+    return {"Tutorial": "https://www.youtube.com/watch?v=xvFZjo5PgG0"}
 
 
 @app.get("/items/{item_id}")
