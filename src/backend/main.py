@@ -4,7 +4,7 @@ from .contracts import State, Action
 app = FastAPI()
 
 @app.get("/state", summary="Get the last n state updates from the physical robot")
-def get_state(n: int) -> list[State]:
+def get_state(n: int = 1) -> list[State]:
     """ Returns a list of the last n State updates. """
     return [ State(
         timestamp="2026-12-16T14:06:07.735Z",
