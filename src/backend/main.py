@@ -1,6 +1,12 @@
 from fastapi import FastAPI
 
+from .routers import PtRouter, FeRouter, AiRouter
+
 app = FastAPI()
+
+app.include_router(PtRouter.router)
+app.include_router(FeRouter.router)
+app.include_router(AiRouter.router)
 
 
 @app.get("/")
