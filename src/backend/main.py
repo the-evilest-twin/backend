@@ -3,7 +3,7 @@ from .contracts import State, Action
 
 app = FastAPI()
 
-@app.get("/state")
+@app.get("/state", summary="Get the last n state updates from the physical robot")
 def get_state(n: int) -> list[State]:
     """ Returns a list of the last n State updates. """
     return [ State(
@@ -14,12 +14,12 @@ def get_state(n: int) -> list[State]:
         distance=0
     ) ]
 
-@app.post("/state")
+@app.post("/state", summary="Post a state update from the physical robot")
 def post_state(state: State):
     """ Post a state update from the physical robot. """
     return {"state": state}
 
-@app.post("/action")
+@app.post("/action", summary="Propose an action to be executed by the physical robot")
 def post_action(action: Action):
     """ Propose an action to be executed by the physical robot. """
     return {"action": action}
