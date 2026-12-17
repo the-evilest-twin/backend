@@ -2,6 +2,6 @@ from fastapi import APIRouter
 
 router = APIRouter()
 
-@router.get("/test/")
+@router.get("/ai/test")
 async def AiTest():
-    return "This is a test endpoint for the AiRouter."
+    return "Ping! This is a test endpoint for the AiRouter. (will be deprecated in the future)"

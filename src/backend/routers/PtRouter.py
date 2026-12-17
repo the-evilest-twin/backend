@@ -1,7 +1,10 @@
 from fastapi import APIRouter
 
+from backend.contracts.state import State
+
 router = APIRouter()
 
-@router.get("/test/")
+@router.get("/pt/test")
 async def PtTest():
-    return "This is a test endpoint for the PtRouter."
+    return "Ping! This is a test endpoint for the PtRouter. (will be deprecated in the future)"
+
