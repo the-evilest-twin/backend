@@ -4,11 +4,11 @@ from backend.contracts.state import State
 
 router = APIRouter()
 
-@router.get("/fe/test", tags=["FeRouter"], summary="Test endpoint for the FeRouter")
+@router.get("/fe/test", tags=["Frontend endpoints"], summary="Test endpoint for the FeRouter")
 async def FeTest():
     return "Ping! This is a test endpoint for the FeRouter. (will be deprecated in the future)"
 
-@router.get("/pt/state", tags=["FeRouter"], summary="Get the last n state updates from the physical robot")
+@router.get("/pt/state", tags=["Frontend endpoints"], summary="Get the last n state updates from the physical robot")
 def get_state(n: int = 1) -> list[State]:
     """ Returns a list of the last n State updates. """
     return [ State(
@@ -19,7 +19,7 @@ def get_state(n: int = 1) -> list[State]:
         distance=0
     ) ]
 
-@router.post("/pt/state", tags=["FeRouter"], summary="Post a state update from the digital robot")
+@router.post("/pt/state", tags=["Frontend endpoints"], summary="Post a state update from the digital robot")
 def post_state(state: State):
     """ Post a state update from the digital robot. """
     return {"state": state}
