@@ -1,7 +1,13 @@
 from fastapi import FastAPI
 from .contracts import State, Action
 
+from .routers import PtRouter, FeRouter, AiRouter
+
 app = FastAPI()
+
+app.include_router(PtRouter.router)
+app.include_router(FeRouter.router)
+app.include_router(AiRouter.router)
 
 @app.get("/state", summary="Get the last n state updates from the physical robot")
 def get_state(n: int = 1) -> list[State]:
