@@ -9,7 +9,7 @@ async def generate_mock_data(event_queue_handler):
     """Generates mock data and adds it to the event queue."""
     while True:
         mock_state = _generate_mock_state()
-        event_queue_handler.mock_queue.append(mock_state)
+        event_queue_handler.add_mock_state(mock_state)
         await asyncio.sleep(0.5)
 
 
