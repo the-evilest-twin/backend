@@ -16,8 +16,12 @@ class EventQueueHandler:
         self.fe_queue.clear()
         return q
 
+    def add_state(self, state):
+        """Adds a state update to all queues."""
+        self.ai_queue.append(state)
+        self.fe_queue.append(state)
+
     def get_mock_queue(self):
         q = self.mock_queue.copy()
         self.mock_queue.clear()
         return q
-        
