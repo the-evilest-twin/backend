@@ -1,6 +1,6 @@
 # Backend
 
-A small FastAPI service built with Python 3.14 and packaged with `uv`.
+Backend system for the EngD AI bootcamp
 
 ## Local development
 
@@ -16,20 +16,14 @@ served at `/docs` and `/redoc`.
 
 ## Endpoints
 
-- `GET /` - Returns an example tutorial link.
-- `GET /items/{item_id}` - Returns the item ID and optional `q` query parameter.
-
-Example:
-
-```text
-GET http://127.0.0.1:8000/items/123?q=test
-```
+The live version of the API swagger UI should be available at `https://backend-rrs9.onrender.com/docs`.
 
 ## Docker
 
 Build and run the service with:
 
-```powershell
-docker build -t backend .
-docker run --rm -p 8000:8000 -e PORT=8000 backend
+Alternatively, you can run the API locally if you have docker installed by running the following command in the root directory:
+
+```
+docker compose up
 ```
