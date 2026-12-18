@@ -15,8 +15,8 @@ def get_state(request: Request) -> list[State]:
     """Returns and clears queued state updates."""
     return request.app.state.state_queue.get_fe_queue()
 
-@router.post("/ai/action", tags=["AI endpoints"], summary="Post an action from the AI")
-def post_action_from_ai(action: Action, request: Request):
-    """ Post an action from the AI to the physical robot. """
+@router.post("/fe/action", tags=["Frontend endpoints"], summary="Post an action from the frontend")
+def post_action_from_fe(action: Action, request: Request):
+    """ Post an action from the frontend to the physical robot. """
     request.app.state.action_queue.add_action(action)
     return {"action": action}
