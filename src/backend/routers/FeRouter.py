@@ -1,5 +1,7 @@
 from fastapi import APIRouter, Request
 
+from backend.contracts.action import Action
+from backend.contracts.action import Action
 from backend.contracts.state import State
 
 router = APIRouter()
@@ -11,4 +13,10 @@ async def FeTest():
 @router.get("/fe/state", tags=["Frontend endpoints"], summary="Get queued state updates from the physical robot")
 def get_state(request: Request) -> list[State]:
     """Returns and clears queued state updates."""
-    return request.app.state.event_queue_handler.get_fe_queue()
+    return request.app.state.state_queue.get_fe_queue()
+
+@router.post("/ai/action", tags=["AI endpoints"], summary="Post an action from the AI")
+def post_action_from_ai(action: Action, request: Request):
+    """ Post an action from the AI to the physical robot. """
+    request.app.state.action_queue.add_action(action)
+    return {"action": action}

@@ -1,9 +1,10 @@
 from fastapi import FastAPI
-from .internals.EventQueueHandler import EventQueueHandler
+from backend.internals.EventQueueHandler import EventQueueHandler
 from .routers import PtRouter, FeRouter, AiRouter, MockRouter
 
 app = FastAPI()
-app.state.event_queue_handler = EventQueueHandler()
+app.state.action_queue = EventQueueHandler()
+app.state.state_queue = EventQueueHandler()
 
 app.include_router(PtRouter.router)
 app.include_router(FeRouter.router)
@@ -17,9 +18,10 @@ from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from .mock.generate_mock import generate_mock_data
 
+
 @asynccontextmanager
 async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
-    mock_task = asyncio.create_task(generate_mock_data(app.state.event_queue_handler))
+    mock_task = asyncio.create_task(generate_mock_data(app.state))
     try:
         yield
     finally:

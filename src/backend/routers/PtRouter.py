@@ -11,5 +11,5 @@ async def PtTest():
 @router.post("/pt/state", tags=["Physical twin endpoints"], summary="Post a state update from the digital robot")
 def post_state(state: State, request: Request):
     """ Post a state update from the digital robot. """
-    request.app.state.event_queue_handler.add_state(state)
+    request.app.state.state_queue.add_entry(state)
     return {"state": state}

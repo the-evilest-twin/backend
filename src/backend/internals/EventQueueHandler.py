@@ -1,14 +1,17 @@
 from threading import Lock
+from collections import deque 
 
+MAX_QUEUE_SIZE = 10_000  # Maximum size for each queue
 
 class EventQueueHandler:
     """A class to handle the event queues for the different components."""
 
     def __init__(self):
-        self.ai_queue = [] # queue designated for the AI route/server
-        self.fe_queue = [] # queue designated for the FE route/server
-        self.mock_queue = [] # queue to mock data for testing purposes
         self._lock = Lock()
+
+        self.ai_queue = deque() # queue designated for the AI route/server
+        self.fe_queue = deque() # queue designated for the FE route/server
+        self.mock_queue = deque() # queue to mock data for testing purposes
 
     def get_ai_queue(self):
         with self._lock:
@@ -22,17 +25,28 @@ class EventQueueHandler:
             self.fe_queue.clear()
             return q
 
-    def add_state(self, state):
+    def add_entry(self, state):
         """Adds a state update to all queues."""
         with self._lock:
             self.ai_queue.append(state)
             self.fe_queue.append(state)
 
+            # check size
+            if len(self.ai_queue) > MAX_QUEUE_SIZE:
+                self.ai_queue.popleft()
+
+            if len(self.fe_queue) > MAX_QUEUE_SIZE:
+                self.fe_queue.popleft()
+
     # Mock queue methods
-    def add_mock_state(self, state):
+    def add_mock_entry(self, state):
         """Adds a state update to the mock queue."""
         with self._lock:
             self.mock_queue.append(state)
+
+            # check size
+            if len(self.mock_queue) > MAX_QUEUE_SIZE:
+                self.mock_queue.popleft()
 
     def get_mock_queue(self):
         with self._lock:
