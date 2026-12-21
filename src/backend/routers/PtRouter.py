@@ -1,5 +1,6 @@
+from typing import Annotated
 from fastapi import APIRouter, Request
-
+from pydantic import Field
 from backend.contracts.state import State
 
 router = APIRouter()
@@ -8,8 +9,9 @@ router = APIRouter()
 async def PtTest():
     return "Ping! This is a test endpoint for the PtRouter. (will be deprecated in the future)"
 
-@router.post("/pt/state", tags=["Physical twin endpoints"], summary="Post a state update from the digital robot")
-def post_state(state: State, request: Request):
-    """ Post a state update from the digital robot. """
-    request.app.state.state_queue.add_entry(state)
-    return {"state": state}
+@router.post("/pt/state", tags=["Physical twin endpoints"], summary="Post one or more state updates from the physical robot")
+def post_state(states: Annotated[list[State], Field(min_length=1)], request: Request):
+    """ Post a list of one or more state updates from the physical robot. """
+    for state in states:
+        request.app.state.state_queue.add_entry(state)
+    return {"received": len(states)}
